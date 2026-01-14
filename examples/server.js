@@ -8,7 +8,6 @@ const webpackDevMiddleware = require('webpack-dev-middleware')
 const webpackHotMiddleware = require('webpack-hot-middleware')
 const webpackConfig = require('./webpack.config')
 const path = require('path')
-const { colors } = require('prompt')
 
 require('./server2')
 
@@ -42,6 +41,7 @@ app.use(multipart({
 
 const router = express.Router()
 registerSimpleRouter()
+registerBaseRouter
 app.use(router)
 
 const port = process.env.PORT || 8080
@@ -54,5 +54,11 @@ function registerSimpleRouter() {
     res.json({
       msg: 'hello world'
     })
+  })
+}
+
+function registerBaseRouter() {
+  router.get('/base/get', function(req, res) {
+    res.json(req.query)
   })
 }

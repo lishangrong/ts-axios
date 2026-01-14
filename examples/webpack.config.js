@@ -1,6 +1,5 @@
 const fs = require('fs')
 const path = require('path')
-const { transpile } = require('typescript')
 const webpack = require('webpack')
 
 module.exports = {
@@ -17,8 +16,9 @@ module.exports = {
     const fullDir = path.join(__dirname, dir)
     const entry = path.join(fullDir, 'app.ts')
     if (fs.statSync(fullDir).isDirectory() && fs.existsSync(entry)) {
-      entries[dir] = ['webpack-hot-middleware/client', entr]
+      entries[dir] = ['webpack-hot-middleware/client', entry]
     }
+
     return entries
   }, {}),
 
@@ -26,14 +26,14 @@ module.exports = {
    * 根据不同的目录名称，打包生成目标js 名称和目录名一致
    */
   output: {
-    path:path.join(__dirname, '__build__'),
+    path: path.join(__dirname, '__build__'),
     filename: '[name].js',
     publicPath: '/__build__/'
   },
   module: {
     rules: [
       {
-        test: '/\.ts$/',
+        test: /\.ts$/,
         enforce: 'pre',
         use: [
           {
@@ -42,18 +42,18 @@ module.exports = {
         ]
       },
       {
-        test: '/\.tsx?$/',
+        test: /\.tsx?$/,
         use: [
           {
             loader: 'ts-loader',
             options: {
-              transpileOnly: true
+              transpileOnly: true,
             }
           }
         ]
       },
       {
-        test: '/\.css$/',
+        test: /\.css$/,
         use: [
           'style-loader', 'css-loader'
         ]
@@ -61,7 +61,7 @@ module.exports = {
     ]
   },
   resolve: {
-    extension: ['.ts', '.tsx', '.js']
+    extensions: ['.ts', '.tsx', '.js']
   },
   plugins: [
     new webpack.HotModuleReplacementPlugin(),
