@@ -51,4 +51,7 @@ export interface Axios {
 
 export interface AxiosInstance extends Axios {
   (config: AxiosRequestConfig): AxiosPromise
+  // 重载定义
+  (url: string, config?: AxiosRequestConfig):AxiosPromise
 }
+
