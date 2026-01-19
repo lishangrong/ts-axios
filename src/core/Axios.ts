@@ -1,7 +1,7 @@
-import { rejects } from "assert";
 import { AxiosPromise, AxiosRequestConfig, AxiosResponse, Method, RejectedFn, ResolvedFn } from "../types";
 import dispatchRequest from './dispatchRequest'
 import InterceptorManager from "./interceptorManager";
+import mergeConfig from "./mergeConfig";
 
 interface Interceptors {
   request: InterceptorManager<AxiosRequestConfig>
@@ -33,6 +33,8 @@ export default class Axios {
     } else {
       config = url
     }
+    // 配置合并
+    config = mergeConfig(this.defaults, config)
 
     // 请求拦截器-链式
     const chain:PromiseChain<any>[] = [{
