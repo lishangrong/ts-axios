@@ -1,4 +1,6 @@
 import axios from '../../src/index'
+import NProgress from 'nprogress'
+import 'nprogress/nprogress.css'
 
 // document.cookie = 'a=b'
 // axios.get('/more/get').then(res =>{
@@ -11,11 +13,65 @@ import axios from '../../src/index'
 //   console.log('more-post:', res);
 // })
 
-const instance = axios.create({
-  xsrfCookieName: 'XSRF-TOKEN-D',
-  xsrfHeaderName: 'X-XSRF-TOKEN-D'
+// const instance = axios.create({
+//   xsrfCookieName: 'XSRF-TOKEN-D',
+//   xsrfHeaderName: 'X-XSRF-TOKEN-D'
+// })
+
+// instance.get('/more/get').then(res =>{
+//   console.log(res)
+// })
+
+const instance = axios.create()
+
+function calculatePercentage(loaded: number, total: number) {
+  return Math.floor(loaded * 1.0) / total
+}
+function loadProgressBar() {
+  const setupStartProcess =() =>{
+    instance.interceptors.request.use(config =>{
+      NProgress.start()
+      return config
+    })
+  }
+  const setupUpdateProcess = () =>{
+    // 上传进度函数
+    const update = (e: ProgressEvent) => {
+      console.log(e)
+      NProgress.set(calculatePercentage(e.loaded, e.total))
+    }
+    instance.defaults.onDownloadProgress = update
+    instance.defaults.onUploadProcess = update
+  }
+
+  const setupStopProcess = () =>{
+    instance.interceptors.response.use(response =>{
+      NProgress.done()
+      return response
+    }, error =>{
+      NProgress.done()
+      return Promise.reject(error)
+    })
+  }
+
+  setupStartProcess()
+  setupUpdateProcess()
+  setupStopProcess()
+}
+loadProgressBar()
+
+const downloadEle = document.getElementById('download')
+downloadEle!.addEventListener('click', (e) =>{
+  instance.get('https://img.mukewang.com/5cc01a7b0001a33718720632.jpg')
 })
 
-instance.get('/more/get').then(res =>{
-  console.log(res)
+const uploadEle = document.getElementById('upload')
+uploadEle!.addEventListener('click', e => {
+  const data = new FormData()
+  const fileEl = document.getElementById('file') as HTMLInputElement
+  if (fileEl.files) {
+    data.append('file', fileEl.files[0])
+
+    instance.post('/more/upload', data)
+  }
 })

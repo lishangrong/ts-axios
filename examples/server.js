@@ -35,6 +35,7 @@ app.use(bodyParser.json())
 app.use(bodyParser.urlencoded({extended: true}))
 app.use(cookieParser())
 
+// 上传功能使用
 app.use(multipart({
   uploadDir: path.resolve(__dirname, 'upload-file')
 }))
@@ -171,5 +172,10 @@ function registerCancelRouter() {
 function registerMoreRouter() {
   router.get('/more/get', function(req, res){
     res.json(req.cookie)
+  })
+
+  router.post('/more/upload', function(req, res){
+    console.log(req.body, req.files);
+    res.end('upload success')
   })
 }
