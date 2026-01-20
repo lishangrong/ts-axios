@@ -41,7 +41,7 @@ function loadProgressBar() {
       NProgress.set(calculatePercentage(e.loaded, e.total))
     }
     instance.defaults.onDownloadProgress = update
-    instance.defaults.onUploadProcess = update
+    instance.defaults.onUploadProgress = update
   }
 
   const setupStopProcess = () =>{
