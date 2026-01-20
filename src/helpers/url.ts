@@ -65,6 +65,16 @@ export function buildURL(url: string, params?: any, paramsSerializer?: (params: 
   return url
 }
 
+export function isAbsolutionURL(url:string):boolean {
+  return /(^[a-z][a-z\d\+\-\.]*:)?\/\//i.test(url)
+}
+
+export function combineURL(baseURL: string, relativeURL?:string): string {
+  return relativeURL
+  ? baseURL.replace(/\/+$/, '') + '/' + relativeURL.replace(/^\/+/, '')
+  : baseURL
+}
+
 // 同源请求
 export function isURLSameOrigin(requestUrl: string):boolean {
   const parsedOrigin = resolveURL(requestUrl)
