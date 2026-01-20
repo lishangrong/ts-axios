@@ -3,6 +3,7 @@ import qs from 'qs'
 import NProgress from 'nprogress'
 import 'nprogress/nprogress.css'
 import { AxiosError } from '../../src/helpers/error'
+import { get } from 'http'
 
 // document.cookie = 'a=b'
 // axios.get('/more/get').then(res =>{
@@ -128,10 +129,41 @@ import { AxiosError } from '../../src/helpers/error'
 // })
 
 
-const instance = axios.create({
-  baseURL: 'https://img.mukewang.com/'
+// const instance = axios.create({
+//   baseURL: 'https://img.mukewang.com/'
+// })
+
+// instance.get('5cc01a7b0001a33718720632.jpg')
+// instance.get('https://img.mukewang.com/szimg/5becd5ad0001b89306000338-360-202.jpg')
+
+function getA() {
+  return axios.get('/more/A')
+}
+function getB() {
+  return axios.get('/more/B')
+}
+
+axios.all([getA(), getB()])
+.then(axios.spread(function(resA, resB){
+  console.log(resA.data);
+  console.log(resB.data);
+}))
+
+
+axios.all([getA(), getB()])
+.then(([resA, resB]) =>{
+  console.log(resA.data);
+  console.log(resB.data);
 })
 
-instance.get('5cc01a7b0001a33718720632.jpg')
+const fakeConfig = {
+  baseURL: 'https://www.baidu.com/',
+  url: '/user/12345',
+  params: {
+    idClient: 1,
+    idTest: 2,
+    testString: 'thisIsTest'
+  }
+}
 
-instance.get('https://img.mukewang.com/szimg/5becd5ad0001b89306000338-360-202.jpg')
+console.log(axios.getUri(fakeConfig));
