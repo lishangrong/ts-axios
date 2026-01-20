@@ -1,4 +1,8 @@
 import {isDate, isPlainObject }  from './util'
+interface URLOrigin {
+  protocol: string
+  host: string
+}
 
 function encode(val:string):string {
   return encodeURIComponent(val)
@@ -51,4 +55,24 @@ export function buildURL(url: string, params?: any): string {
     url += (url.indexOf('?')=== -1 ? '?' : '&') + serializeParams
   }
   return url
+}
+
+// 同源请求
+export function isURLSameOrigin(requestUrl: string):boolean {
+  const parsedOrigin = resolveURL(requestUrl)
+  return (parsedOrigin.protocol === currentOrigin.protocol &&
+    parsedOrigin.host === currentOrigin.host
+  )
+}
+
+const urlParseingNode = document.createElement('a')
+const currentOrigin = resolveURL(window.location.href)
+
+function resolveURL(url:string): URLOrigin {
+  urlParseingNode.setAttribute('href', url)
+  const {protocol, host} = urlParseingNode
+  return {
+    protocol,
+    host
+  }
 }

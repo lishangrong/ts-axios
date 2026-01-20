@@ -47,6 +47,7 @@ const router = express.Router()
 // registerInterceptorRouter()
 registerConfigRouter()
 registerCancelRouter()
+registerMoreRouter()
 
 app.use(router)
 
@@ -164,5 +165,11 @@ function registerCancelRouter() {
     setTimeout(()=>{
       res.json(req.body)
     }, 1000)
+  })
+}
+
+function registerMoreRouter() {
+  router.get('/more/get', function(req, res){
+    res.json(req.cookie)
   })
 }
