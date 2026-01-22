@@ -1,5 +1,5 @@
-import { isPlainObject, deepMerge } from "../helpers/util";
-import { AxiosRequestConfig } from "../types";
+import { isPlainObject, deepMerge } from '../helpers/util'
+import { AxiosRequestConfig } from '../types'
 
 const strats = Object.create(null)
 // 默认合并
@@ -7,20 +7,20 @@ function defaultStrat(val1: any, val2: any): any {
   return typeof val2 !== 'undefined' ? val2 : val1
 }
 
-function fromVal2Strat(val1: any, val2: any):any {
+function fromVal2Strat(val1: any, val2: any): any {
   if (typeof val2 !== 'undefined') {
     return val2
   }
 }
 // 深度合并
-function deepMergeStrat(val1:any, val2:any):any {
+function deepMergeStrat(val1: any, val2: any): any {
   if (isPlainObject(val2)) {
     return deepMerge(val1, val2)
   } else if (typeof val2 !== 'undefined') {
     return val2
   } else if (isPlainObject(val1)) {
     return deepMerge(val1)
-  } else if (typeof val1 !== 'undefined') {
+  } else {
     return val1
   }
 }
@@ -48,12 +48,12 @@ export default function mergeConfig(
     mergeField(key)
   }
   for (const key in config1) {
-    if (!config2[key]){
+    if (!config2[key]) {
       mergeField(key)
     }
   }
 
-  function mergeField(key:string):void {
+  function mergeField(key: string): void {
     const strat = strats[key] || defaultStrat
     config[key] = strat(config1[key], config2![key])
   }
