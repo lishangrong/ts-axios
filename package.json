@@ -77,7 +77,14 @@
     ],
     "setupFilesAfterEnv": [
       "<rootDir>/test/boot.ts"
-    ]
+    ],
+    "globals": {
+      "ts-jest": {
+        "diagnostics": {
+          "ignoreCodes": [2688]
+        }
+      }
+    }
   },
   "prettier": {
     "semi": false,
@@ -109,7 +116,7 @@
     "express": "^4.16.4",
     "husky": "^1.0.1",
     "jasmine-ajax": "^4.0.0",
-    "jasmine-core": "^3.4.0",
+    "jasmine-core": "^3.99.0",
     "jest": "^23.6.0",
     "jest-config": "^23.6.0",
     "lint-staged": "^8.0.0",

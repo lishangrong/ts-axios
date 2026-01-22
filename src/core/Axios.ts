@@ -1,7 +1,14 @@
-import { AxiosPromise, AxiosRequestConfig, AxiosResponse, Method, RejectedFn, ResolvedFn } from "../types";
-import dispatchRequest, {transformURL} from './dispatchRequest'
-import InterceptorManager from "./interceptorManager";
-import mergeConfig from "./mergeConfig";
+import {
+  AxiosPromise,
+  AxiosRequestConfig,
+  AxiosResponse,
+  Method,
+  RejectedFn,
+  ResolvedFn
+} from '../types'
+import dispatchRequest, { transformURL } from './dispatchRequest'
+import InterceptorManager from './interceptorManager'
+import mergeConfig from './mergeConfig'
 
 interface Interceptors {
   request: InterceptorManager<AxiosRequestConfig>
@@ -35,12 +42,16 @@ export default class Axios {
     }
     // 配置合并
     config = mergeConfig(this.defaults, config)
+    // 强制转成小写
+    config.method = config.method.toLocaleLowerCase()
 
     // 请求拦截器-链式
-    const chain:PromiseChain<any>[] = [{
-      resolved: dispatchRequest,
-      rejected: undefined
-    }]
+    const chain: PromiseChain<any>[] = [
+      {
+        resolved: dispatchRequest,
+        rejected: undefined
+      }
+    ]
 
     this.interceptors.request.forEach(interceptor => {
       chain.unshift(interceptor)
@@ -50,7 +61,7 @@ export default class Axios {
     })
     let promise = Promise.resolve(config)
     while (chain.length) {
-      const {resolved, rejected} = chain.shift()!
+      const { resolved, rejected } = chain.shift()!
       promise = promise.then(resolved, rejected)
     }
 
@@ -72,13 +83,13 @@ export default class Axios {
     return this._requestMethodWithoutData('options', url, config)
   }
 
-  post(url:string, data?:any, config?: AxiosRequestConfig): AxiosPromise {
+  post(url: string, data?: any, config?: AxiosRequestConfig): AxiosPromise {
     return this._requestMethodWittData('post', url, data, config)
   }
-  put(url:string, data?:any, config?: AxiosRequestConfig): AxiosPromise {
+  put(url: string, data?: any, config?: AxiosRequestConfig): AxiosPromise {
     return this._requestMethodWittData('put', url, data, config)
   }
-  patch(url:string, data?:any, config?: AxiosRequestConfig): AxiosPromise {
+  patch(url: string, data?: any, config?: AxiosRequestConfig): AxiosPromise {
     return this._requestMethodWittData('patch', url, data, config)
   }
 
@@ -87,17 +98,30 @@ export default class Axios {
     return transformURL(config)
   }
 
-  _requestMethodWithoutData(method: Method, url: string, config?: AxiosRequestConfig): AxiosPromise {
-    return this.request(Object.assign(config || {}, {
-      method,
-      url
-    }))
+  _requestMethodWithoutData(
+    method: Method,
+    url: string,
+    config?: AxiosRequestConfig
+  ): AxiosPromise {
+    return this.request(
+      Object.assign(config || {}, {
+        method,
+        url
+      })
+    )
   }
-  _requestMethodWittData(method: Method, url: string, data?: any, config?: AxiosRequestConfig): AxiosPromise {
-    return this.request(Object.assign(config || {}, {
-      method,
-      url,
-      data
-    }))
+  _requestMethodWittData(
+    method: Method,
+    url: string,
+    data?: any,
+    config?: AxiosRequestConfig
+  ): AxiosPromise {
+    return this.request(
+      Object.assign(config || {}, {
+        method,
+        url,
+        data
+      })
+    )
   }
 }

@@ -1,15 +1,23 @@
 import { AxiosRequestConfig, AxiosPromise, AxiosResponse } from '../types'
 import xhr from './xhr'
-import { buildURL, isAbsolutionURL, combineURL} from '../helpers/url'
+import { buildURL, isAbsolutionURL, combineURL } from '../helpers/url'
 import { flattenHeaders } from '../helpers/headers'
-import transform  from './transform'
+import transform from './transform'
 
 export default function dispatchRequest(config: AxiosRequestConfig): AxiosPromise {
   throwIfCancellstionRequested(config)
   processConfig(config)
-  return xhr(config).then((res) => {
-    return transformResponseData(res)
-  })
+  return xhr(config).then(
+    res => {
+      return transformResponseData(res)
+    },
+    e => {
+      if (e && e.response) {
+        e.response = transformResponseData(e.response)
+      }
+      return Promise.reject(e)
+    }
+  )
 }
 
 function processConfig(config: AxiosRequestConfig): void {
@@ -18,8 +26,8 @@ function processConfig(config: AxiosRequestConfig): void {
   config.headers = flattenHeaders(config.headers, config.method!)
 }
 
-export function transformURL(config:AxiosRequestConfig):string {
-  let {url, params, paramsSerializer, baseURL} = config
+export function transformURL(config: AxiosRequestConfig): string {
+  let { url, params, paramsSerializer, baseURL } = config
   if (baseURL && !isAbsolutionURL(url!)) {
     url = combineURL(baseURL, url)
   }
