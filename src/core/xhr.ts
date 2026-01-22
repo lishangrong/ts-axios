@@ -1,4 +1,4 @@
-import {AxiosRequestConfig, AxiosPromise, AxiosResponse} from '../types'
+import { AxiosRequestConfig, AxiosPromise, AxiosResponse } from '../types'
 import { parseHeaders } from '../helpers/headers'
 import { createError } from '../helpers/error'
 import { isURLSameOrigin } from '../helpers/url'
@@ -6,15 +6,14 @@ import cookie from '../helpers/cookie'
 import { isFormData } from '../helpers/util'
 
 export default function xhr(config: AxiosRequestConfig): AxiosPromise {
-
   return new Promise((resolve, reject) => {
-    const { 
-      data=null, 
-      url, 
-      method='get', 
-      headers, 
-      responseType, 
-      timeout, 
+    const {
+      data = null,
+      url,
+      method = 'get',
+      headers = {},
+      responseType,
+      timeout,
       cancelToken,
       withCredentials,
       xsrfCookieName,
@@ -23,7 +22,6 @@ export default function xhr(config: AxiosRequestConfig): AxiosPromise {
       onUploadProgress,
       auth,
       validateStatus
-      
     } = config
 
     const request = new XMLHttpRequest()
@@ -33,7 +31,7 @@ export default function xhr(config: AxiosRequestConfig): AxiosPromise {
     addEvents()
     processHeaders()
     processCancel()
-    
+
     request.send(data)
 
     function configureRequest(): void {
@@ -77,9 +75,7 @@ export default function xhr(config: AxiosRequestConfig): AxiosPromise {
       }
 
       request.ontimeout = function handleTimeout() {
-        reject(createError(
-          `Timeout of ${timeout}ms exceeded`, config, 'ECONNABORTED', request)
-        )
+        reject(createError(`Timeout of ${timeout}ms exceeded`, config, 'ECONNABORTED', request))
       }
 
       if (onDownloadProgress) {
@@ -97,14 +93,14 @@ export default function xhr(config: AxiosRequestConfig): AxiosPromise {
       }
 
       if ((withCredentials || isURLSameOrigin(url!)) && xsrfCookieName) {
-      const xsrfValue = cookie.read(xsrfCookieName)
+        const xsrfValue = cookie.read(xsrfCookieName)
         if (xsrfValue && xsrfHeaderName) {
           headers[xsrfHeaderName] = xsrfValue
         }
       }
-      
+
       if (auth) {
-        headers['Authorization'] = 'Basic ' + btoa(auth.username + ':' + auth.password) 
+        headers['Authorization'] = 'Basic ' + btoa(auth.username + ':' + auth.password)
       }
 
       Object.keys(headers).forEach(name => {
@@ -116,13 +112,15 @@ export default function xhr(config: AxiosRequestConfig): AxiosPromise {
       })
     }
 
-    function processCancel():void {
+    function processCancel(): void {
       // 取消请求
       if (cancelToken) {
-        cancelToken.promise.then(reason => {
-          request.abort()
-          reject(reason)
-        }).catch(() =>{})
+        cancelToken.promise
+          .then(reason => {
+            request.abort()
+            reject(reason)
+          })
+          .catch(() => {})
       }
     }
 
@@ -132,10 +130,10 @@ export default function xhr(config: AxiosRequestConfig): AxiosPromise {
       } else {
         reject(
           createError(
-            `Request failed with status code ${response.status}`, 
-            config, 
-            null, 
-            request, 
+            `Request failed with status code ${response.status}`,
+            config,
+            null,
+            request,
             response
           )
         )
