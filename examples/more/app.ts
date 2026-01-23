@@ -3,7 +3,6 @@ import qs from 'qs'
 import NProgress from 'nprogress'
 import 'nprogress/nprogress.css'
 import { AxiosError } from '../../src/helpers/error'
-import { get } from 'http'
 
 // document.cookie = 'a=b'
 // axios.get('/more/get').then(res =>{
@@ -78,14 +77,14 @@ import { get } from 'http'
 //   }
 // })
 
-// axios.post('/more/post', { a: 1 }, {
-//   auth: {
-//     username: 'Yee',
-//     password: '123456'
-//   }
-// }).then(res => {
-//   console.log('auth:', res);
-// })
+axios.post('/more/post', { a: 1 }, {
+  auth: {
+    username: 'Aladdin',
+    password: 'open sesame'
+  }
+}).then(res => {
+  console.log('auth:', res);
+})
 
 // axios.get('/more/304').then(res => {
 //   console.log('默认：', res);
@@ -136,34 +135,34 @@ import { get } from 'http'
 // instance.get('5cc01a7b0001a33718720632.jpg')
 // instance.get('https://img.mukewang.com/szimg/5becd5ad0001b89306000338-360-202.jpg')
 
-function getA() {
-  return axios.get('/more/A')
-}
-function getB() {
-  return axios.get('/more/B')
-}
+// function getA() {
+//   return axios.get('/more/A')
+// }
+// function getB() {
+//   return axios.get('/more/B')
+// }
 
-axios.all([getA(), getB()])
-.then(axios.spread(function(resA, resB){
-  console.log(resA.data);
-  console.log(resB.data);
-}))
+// axios.all([getA(), getB()])
+// .then(axios.spread(function(resA, resB){
+//   console.log(resA.data);
+//   console.log(resB.data);
+// }))
 
 
-axios.all([getA(), getB()])
-.then(([resA, resB]) =>{
-  console.log(resA.data);
-  console.log(resB.data);
-})
+// axios.all([getA(), getB()])
+// .then(([resA, resB]) =>{
+//   console.log(resA.data);
+//   console.log(resB.data);
+// })
 
-const fakeConfig = {
-  baseURL: 'https://www.baidu.com/',
-  url: '/user/12345',
-  params: {
-    idClient: 1,
-    idTest: 2,
-    testString: 'thisIsTest'
-  }
-}
+// const fakeConfig = {
+//   baseURL: 'https://www.baidu.com/',
+//   url: '/user/12345',
+//   params: {
+//     idClient: 1,
+//     idTest: 2,
+//     testString: 'thisIsTest'
+//   }
+// }
 
-console.log(axios.getUri(fakeConfig));
+// console.log(axios.getUri(fakeConfig));

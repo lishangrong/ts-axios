@@ -1,4 +1,4 @@
-import {AxiosRequestConfig, AxiosResponse } from '../types'
+import { AxiosRequestConfig, AxiosResponse } from '../types'
 
 export class AxiosError extends Error {
   isAxiosError: boolean
@@ -7,10 +7,11 @@ export class AxiosError extends Error {
   request?: any
   response?: AxiosResponse
 
+  /* istanbul ignore next */
   constructor(
-    message: string, 
-    config: AxiosRequestConfig, 
-    code?: string| null,
+    message: string,
+    config: AxiosRequestConfig,
+    code?: string | null,
     request?: any,
     response?: AxiosResponse
   ) {
@@ -26,11 +27,12 @@ export class AxiosError extends Error {
 }
 
 export function createError(
-  message: string, 
-  config: AxiosRequestConfig, 
-  code?: string| null,
+  message: string,
+  config: AxiosRequestConfig,
+  code?: string | null,
   request?: any,
-  response?: AxiosResponse) {
-    const error = new AxiosError(message, config, code, request, response)
-    return error
+  response?: AxiosResponse
+) {
+  const error = new AxiosError(message, config, code, request, response)
+  return error
 }
