@@ -1,0 +1,41 @@
+{
+  "$schema": "https://typedoc.org/schema.json",
+
+  "name": "ts-axios",
+  "entryPoints": ["src/index.ts"],
+  "tsconfig": "tsconfig.json",
+
+  "out": "docs",
+  "json": "docs/api.json",
+
+  "readme": "./README.md",
+  "lang": "zh-CN",
+
+  "excludeNotDocumented": true,
+  "excludePrivate": false,
+  "excludeProtected": false,
+  "excludeExternals": true,
+  "exclude": [
+    "**/*.test.ts",
+    "**/*.spec.ts",
+    "**/test/**",
+    "**/tests/**",
+    "**/__tests__/**",
+    "**/__mocks__/**",
+    "**/*.mock.ts"
+  ],
+
+  "plugin": ["typedoc-plugin-markdown"],
+  "theme": "default",
+
+  "searchInComments": true,
+  "searchInDocuments": true,
+
+  "lightHighlightTheme": "light-plus",
+  "darkHighlightTheme": "dark-plus",
+
+  "validation": {
+    "invalidLink": true,
+    "notExported": false
+  }
+}
